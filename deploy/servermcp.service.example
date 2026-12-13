@@ -1,0 +1,19 @@
+[Unit]
+Description=ServerMCP Fleet Management MCP Server
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/servermcp
+EnvironmentFile=/etc/servermcp/servermcp.env
+RuntimeDirectory=servermcp
+RuntimeDirectoryMode=0700
+ExecStart=/opt/servermcp/servermcp
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

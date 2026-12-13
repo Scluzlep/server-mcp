@@ -1,0 +1,48 @@
+[
+  {
+    "id": "local-gateway",
+    "name": "Local Control Host",
+    "mode": "local",
+    "shell": "sh",
+    "tags": ["lan", "controller"],
+    "services": ["cloudflared", "docker"],
+    "notes": "Host running servermcp and cloudflared"
+  },
+  {
+    "id": "jump-cn",
+    "name": "Domestic Jump Relay",
+    "mode": "ssh",
+    "host": "198.51.100.10",
+    "port": 22,
+    "user": "root",
+    "tags": ["cn", "jump"],
+    "services": ["haproxy"],
+    "notes": "Relay node used as ProxyJump for overseas hosts"
+  },
+  {
+    "id": "edge-us-1",
+    "name": "US Edge VPS",
+    "mode": "ssh",
+    "host": "203.0.113.20",
+    "port": 22,
+    "user": "root",
+    "jump_host": "jump-cn",
+    "tags": ["us", "vps"],
+    "services": ["xray", "haproxy"],
+    "notes": "Reached via jump-cn by default; can override with via=direct"
+  },
+  {
+    "id": "lan-router",
+    "name": "LAN Router",
+    "mode": "ssh",
+    "host": "192.0.2.1",
+    "port": 22,
+    "user": "root",
+    "extra_ssh_options": [
+      "HostKeyAlgorithms=+ssh-rsa",
+      "PubkeyAcceptedKeyTypes=+ssh-rsa"
+    ],
+    "tags": ["lan", "router"],
+    "services": ["mihomo"]
+  }
+]

@@ -1,0 +1,21 @@
+# Secrets, private inventories, and local state
+.env
+.env.*
+!.env.example
+nodes.json
+*.local.*
+*.jsonl
+
+# Build outputs
+dist/
+bin/
+/servermcp
+/servermcp.exe
+*.out
+*.test
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
