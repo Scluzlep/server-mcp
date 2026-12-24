@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Scluzlep/server-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Scluzlep/server-mcp/actions/workflows/ci.yml)
 [![Release](https://github.com/Scluzlep/server-mcp/actions/workflows/release.yml/badge.svg)](https://github.com/Scluzlep/server-mcp/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
 [![Go Version](https://img.shields.io/github/go-mod/go-version/Scluzlep/server-mcp)](./go.mod)
 
 A lightweight, single-binary **Go** MCP server and web console for managing local and SSH-connected server fleets, with configurable **ProxyJump** routing and **Cloudflare Zero Trust Access** authentication.
@@ -111,4 +111,4 @@ Use the returned `client_id` and `client_secret` in your MCP client configuratio
 
 ## License
 
-Licensed under the [MIT License](./LICENSE).
+Licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE).
